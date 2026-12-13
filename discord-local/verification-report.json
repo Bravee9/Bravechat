@@ -1,0 +1,113 @@
+{
+  "config": {
+    "version": 1,
+    "servers": 1000000,
+    "accounts": 1000000,
+    "messages": 100000000,
+    "seed": 20261213
+  },
+  "state": "ready",
+  "generated_messages": 100000000,
+  "accounts": 1000000,
+  "servers": 1000000,
+  "channels": 1000000,
+  "server_distribution": [
+    {
+      "activity_tier": "inactive",
+      "servers": 100000,
+      "planned_messages": 0,
+      "min_messages": 0,
+      "max_messages": 0
+    },
+    {
+      "activity_tier": "large",
+      "servers": 990,
+      "planned_messages": 30000000,
+      "min_messages": 30303,
+      "max_messages": 30304
+    },
+    {
+      "activity_tier": "medium",
+      "servers": 99000,
+      "planned_messages": 45000000,
+      "min_messages": 454,
+      "max_messages": 455
+    },
+    {
+      "activity_tier": "mega",
+      "servers": 10,
+      "planned_messages": 10000000,
+      "min_messages": 1000000,
+      "max_messages": 1000000
+    },
+    {
+      "activity_tier": "small",
+      "servers": 800000,
+      "planned_messages": 15000000,
+      "min_messages": 18,
+      "max_messages": 19
+    }
+  ],
+  "account_distribution": [
+    {
+      "activity_tier": "heavy",
+      "accounts": 10000
+    },
+    {
+      "activity_tier": "light",
+      "accounts": 900000
+    },
+    {
+      "activity_tier": "regular",
+      "accounts": 90000
+    }
+  ],
+  "author_index": true,
+  "actual_messages": 100000000,
+  "actual_messages_by_server_tier": {
+    "small": 15000000,
+    "inactive": 0,
+    "large": 30000000,
+    "medium": 45000000,
+    "mega": 10000000
+  },
+  "verified_channel_quotas": 1000000,
+  "nonempty_channels": 900000,
+  "verified_sample_channels": 35,
+  "channel_query_plan": [
+    {
+      "id": 4,
+      "parent": 0,
+      "notused": 63,
+      "detail": "SEARCH messages USING PRIMARY KEY (channel_id=?)"
+    }
+  ],
+  "actual_author_distribution": [
+    {
+      "activity_tier": "heavy",
+      "accounts": 10000,
+      "messages": 50004258,
+      "min_messages_per_account": 4714,
+      "max_messages_per_account": 5255
+    },
+    {
+      "activity_tier": "light",
+      "accounts": 900000,
+      "messages": 19996899,
+      "min_messages_per_account": 4,
+      "max_messages_per_account": 48
+    },
+    {
+      "activity_tier": "regular",
+      "accounts": 90000,
+      "messages": 29998843,
+      "min_messages_per_account": 261,
+      "max_messages_per_account": 415
+    }
+  ],
+  "database_bytes": 10778312704,
+  "database_gib": 10.038,
+  "sqlite_version": "3.50.4",
+  "verification_seconds": 43.96,
+  "verification": "passed"
+}

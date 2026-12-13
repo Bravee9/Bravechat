@@ -4,6 +4,10 @@
 
 # Bravechat
 
+Local synthetic-data integration: [SQLite import, PostgreSQL lab, viewer login and database management](docs/synthetic-database.md).
+
+Included: [data generator and local queries](discord-local/README.md), [Vietnamese Discord database notes](discord-database/README.md). Generated databases and local credentials are excluded from Git; regenerate data using the included scripts.
+
 Bravechat is an enterprise-grade, high-performance real-time communication platform built for communities, engineering teams, and collaborative organizations. The platform is architected as a Turborepo monorepo adhering strictly to Layered Architecture principles, domain-driven contracts, and the Ocean Swiss Minimalist design system.
 
 Authors: [Bravee9](https://github.com/Bravee9) and [Shuji7245](https://github.com/Shuji7245)

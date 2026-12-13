@@ -69,3 +69,8 @@ replace.js
 *.ai.txt
 *.prompt
 .local/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

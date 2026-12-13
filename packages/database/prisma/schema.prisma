@@ -264,7 +264,7 @@ model Message {
   embeds      MessageEmbed[]
 
   @@unique([authorId, channelId, nonce])
-  @@index([channelId, createdAt])
+  @@index([channelId, isDeleted, createdAt, id])
   @@map("messages")
 }
 

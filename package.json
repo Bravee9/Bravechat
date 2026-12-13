@@ -11,6 +11,8 @@
     "pnpm": ">=8.0.0"
   },
   "scripts": {
+    "db:lab": "node scripts/lab.mjs",
+    "db:studio": "prisma studio --schema=packages/database/prisma/schema.prisma --hostname=127.0.0.1",
     "dev": "node scripts/dev.mjs",
     "build": "turbo run build",
     "lint": "turbo run lint",
