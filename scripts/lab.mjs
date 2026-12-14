@@ -68,7 +68,7 @@ switch (action) {
     await child(process.execPath, [prisma, 'studio', '--schema=packages/database/prisma/schema.prisma', '--hostname=127.0.0.1', '--port=5555', '--browser=none']);
     break;
   case 'viewer':
-    await child(process.execPath, ['scripts/create-lab-viewer.mjs']);
+    await child(process.execPath, ['scripts/create-lab-viewer.mjs', ...process.argv.slice(3)]);
     break;
   case 'stop': {
     if (process.platform !== 'win32') throw new Error('Use your PostgreSQL service manager on this platform.');
@@ -79,9 +79,12 @@ switch (action) {
   case 'plan': case 'import': case 'status':
     await child('python', ['scripts/import-synthetic.py', action, ...process.argv.slice(3)]);
     break;
+  case 'seed': case 'seed-plan': case 'seed-verify':
+    await child('python', ['scripts/seed-database.py', {seed:'generate','seed-plan':'plan','seed-verify':'verify'}[action], ...process.argv.slice(3)]);
+    break;
   case 'init':
     console.log('Isolated .env.lab ready (credentials are not printed).');
     break;
   default:
-    console.log('node scripts/lab.mjs init|prepare|postgres|api|web|viewer|studio|plan|import|status|stop');
+    console.log('node scripts/lab.mjs init|prepare|postgres|api|web|viewer|studio|seed|seed-plan|seed-verify|plan|import|status|stop');
 }

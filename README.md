@@ -6,7 +6,11 @@
 
 Local synthetic-data integration: [SQLite import, PostgreSQL lab, viewer login and database management](docs/synthetic-database.md).
 
+Complete database generator v2: [all 21 models, reactions, replies, attachments, DMs and seed verification](docs/complete-database-generator.md). Run `pnpm db:seed` for the complete preview or `pnpm db:seed:plan --profile full` for sizing the 100M-message configuration.
+
 Included: [data generator and local queries](discord-local/README.md), [Vietnamese Discord database notes](discord-database/README.md). Generated databases and local credentials are excluded from Git; regenerate data using the included scripts.
+
+Database reference: [live-schema ERD](docs/database-erd.md), [schema-only SQL](docs/database-schema.sql), [reproducibility and snapshots](docs/database-reproducibility.md).
 
 Bravechat is an enterprise-grade, high-performance real-time communication platform built for communities, engineering teams, and collaborative organizations. The platform is architected as a Turborepo monorepo adhering strictly to Layered Architecture principles, domain-driven contracts, and the Ocean Swiss Minimalist design system.
 

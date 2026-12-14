@@ -13,6 +13,9 @@
   "scripts": {
     "db:lab": "node scripts/lab.mjs",
     "db:studio": "prisma studio --schema=packages/database/prisma/schema.prisma --hostname=127.0.0.1",
+    "db:seed": "node scripts/lab.mjs seed",
+    "db:seed:plan": "node scripts/lab.mjs seed-plan",
+    "db:seed:verify": "node scripts/lab.mjs seed-verify",
     "dev": "node scripts/dev.mjs",
     "build": "turbo run build",
     "lint": "turbo run lint",

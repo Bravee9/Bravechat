@@ -1,5 +1,7 @@
 # Kết nối bộ dữ liệu SQLite vào Bravechat
 
+Để sinh dữ liệu cho toàn bộ 21 bảng thay vì chỉ chuyển tin nhắn từ SQLite, xem [bộ sinh đầy đủ phiên bản 2](complete-database-generator.md). Phần dưới mô tả luồng import phiên bản 1, vẫn được giữ để dùng lại bộ SQLite 100 triệu tin.
+
 ## Trạng thái đã thực hiện
 
 Bravechat dùng PostgreSQL/Prisma. File SQLite `discord-local/data/discord.sqlite3` chứa 100 triệu tin không thể đặt thẳng vào `DATABASE_URL`: schema nguồn thiếu các quan hệ user, ownership, membership, role và các trường mà API cần.

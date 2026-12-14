@@ -1,5 +1,7 @@
 # Database tin nhắn chạy local
 
+Đây là bộ SQLite **phiên bản 1**, giữ lại để tái lập bộ tin nhắn ban đầu. Để sinh toàn bộ schema Bravechat (21 bảng, gồm reaction, reply, attachment, DM...), dùng [bộ sinh PostgreSQL phiên bản 2](../docs/complete-database-generator.md).
+
 Database thực tế dùng **SQLite**, chạy với Python standard library trên Windows, không cần cài package hay bật Docker. Schema tổ chức tin theo `channel_id`, bucket 10 ngày và `message_id` chứa thời gian. Đây là bản local phục vụ sinh dữ liệu và kiểm tra truy vấn; không có replication, tombstone hay khả năng chịu tải của ScyllaDB. [Schema CQL](schema-scylla.cql) là thiết kế đích riêng, chưa được triển khai hay đồng bộ tự động.
 
 ## Bộ dữ liệu tham chiếu

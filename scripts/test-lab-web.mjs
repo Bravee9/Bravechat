@@ -25,8 +25,9 @@ try {
   ]);
   assert.ok(page.url().includes('/channels/'),'Login must complete using the existing form and real session');
   const server = viewer.servers[0];
-  const incoming = page.waitForResponse((response)=>response.url().includes(`/channels/${server.id}/messages`) && response.status()===200,{timeout:60000});
-  await page.goto(`http://localhost:3100/channels/${server.id}/${server.id}`,{waitUntil:'domcontentloaded',timeout:60000});
+  const channelId=server.channelId || server.id;
+  const incoming = page.waitForResponse((response)=>response.url().includes(`/channels/${channelId}/messages`) && response.status()===200,{timeout:60000});
+  await page.goto(`http://localhost:3100/channels/${server.id}/${channelId}`,{waitUntil:'domcontentloaded',timeout:60000});
   const response = await incoming;
   const data = (await response.json()).data;
   assert.ok(data.messages.length>0);

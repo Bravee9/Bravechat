@@ -25,7 +25,15 @@ try {
       passwordHash: await bcrypt.hash(credentials.password, 12),
     } });
   }
-  const servers = await db.server.findMany({ where: { description: { startsWith: 'Synthetic lab:' } }, take: 15, orderBy: { id: 'asc' } });
+  const datasetAt=process.argv.indexOf('--dataset');
+  const dataset=datasetAt>=0?process.argv[datasetAt+1]:null;
+  if(datasetAt>=0 && !/^[a-f0-9]{12}$/.test(dataset || '')) throw new Error('Expected a 12-character dataset ID.');
+  const limitAt=process.argv.indexOf('--limit');
+  const limit=limitAt>=0?Number(process.argv[limitAt+1]):15;
+  if(!Number.isInteger(limit) || limit<1 || limit>100) throw new Error('Viewer limit must be between 1 and 100.');
+  const description=dataset?`Synthetic full v2: ${dataset};`:'Synthetic lab:';
+  const servers = await db.server.findMany({ where: { description: { startsWith: description } }, take: limit, orderBy: { id: 'asc' },
+    include:{channels:{where:{isPrivate:false,type:'TEXT'},orderBy:{position:'asc'},take:1,select:{id:true}}} });
   for (const server of servers) {
     const role = await db.role.findFirstOrThrow({ where: { serverId: server.id, name: 'Member', isManaged: true } });
     const member = await db.serverMember.upsert({
@@ -36,7 +44,7 @@ try {
       create: { memberId: member.id, roleId: role.id }, update: {} });
   }
   // Private local file, deliberately excluded from Git. Never print the password.
-  writeFileSync(file, JSON.stringify({ ...credentials, servers: servers.map(({ id, name }) => ({ id, name })) }, null, 2), { mode: 0o600 });
+  writeFileSync(file, JSON.stringify({ ...credentials, servers: servers.map(({ id, name, channels }) => ({ id, name, channelId:channels[0]?.id })) }, null, 2), { mode: 0o600 });
   console.log(`Viewer ready with the existing Member role in ${servers.length} servers. Credentials: .local/viewer.json`);
 } finally {
   await db.$disconnect();

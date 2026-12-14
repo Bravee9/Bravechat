@@ -1,5 +1,7 @@
 # Database Schema Documentation
 
+Current exported schema: [ERD with all business tables](database-erd.md) and [PostgreSQL schema-only SQL](database-schema.sql). The explanatory tables below predate later migrations; use these exports and `schema.prisma` for the current structure.
+
 ## ERD Overview
 
 ```

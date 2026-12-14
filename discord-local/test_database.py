@@ -57,6 +57,26 @@ class DatabaseTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError), conn:
             insert_message(conn, 1, row['message_id'] + 1, entity_id(0), 'invalid channel')
 
+    def test_same_seed_reproduces_all_tables_across_batch_sizes(self):
+        self.run_generator(self.args())
+        second = Path(self.temp.name) / 'second.sqlite3'
+        args = self.args(second)
+        args.batch_size = 997
+        self.run_generator(args)
+        a, b = connect(self.path), connect(second)
+        self.addCleanup(a.close)
+        self.addCleanup(b.close)
+        for table in ['metadata','accounts','servers','channels','messages']:
+            with self.subTest(table=table):
+                columns = a.execute('PRAGMA table_info('+table+')').fetchall()
+                keys = [row[1] for row in sorted(columns,key=lambda row:row[5]) if row[5]]
+                query = 'SELECT * FROM '+table+' ORDER BY '+','.join(keys)
+                self.assertEqual([tuple(row) for row in a.execute(query)],
+                                 [tuple(row) for row in b.execute(query)])
+        query = "SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name"
+        self.assertEqual([tuple(row) for row in a.execute(query)],
+                         [tuple(row) for row in b.execute(query)])
+
     def test_resume_after_interruption_is_identical(self):
         calls = 0
         original_connect = generate.connect
