@@ -187,6 +187,10 @@ pnpm dev
 
 ---
 
+## Test evidence
+
+At least **13 frontend Vitest test files** were identified in [apps/web/src/test](apps/web/src/test), covering areas such as sessions, password reset, message delivery, and workspace realtime behavior. This is a source-file count, not a pass-rate or coverage measurement.
+
 ## Code Quality and Verification
 
 Run the full verification suite before committing changes:
